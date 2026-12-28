@@ -1,17 +1,11 @@
 import type { MetadataRoute } from "next";
+import { siteConfig } from "@/config/site";
 
 export default function robots(): MetadataRoute.Robots {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-
-  const isProduction = process.env.VERCEL_ENV === "production";
+  if (!siteConfig.isProduction) return { rules: { userAgent: "*", disallow: "/" } };
 
   return {
-    rules: {
-      userAgent: "*",
-      allow: isProduction ? "/" : undefined,
-      disallow: isProduction ? ["/api/"] : "/",
-    },
-
-    sitemap: isProduction ? `${siteUrl}/sitemap.xml` : undefined,
+    rules: { userAgent: "*", allow: "/", disallow: "/api/" },
+    sitemap: `${siteConfig.url}/sitemap.xml`,
   };
 }
