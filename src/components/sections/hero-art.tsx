@@ -1,34 +1,124 @@
-/** Vector laptop on a glowing podium. The screen carries the official logo. */
-const slabs = [
-  { y: 390, w: 230 },
-  { y: 350, w: 190 },
-];
-const cubes = [[60, 70], [505, 215], [85, 455]];
+/** Laptop and glass pedestal, drawn from real 3D points with one shared camera. */
+type P = [number, number, number];
+const rad = Math.PI / 180;
+const YAW = -24 * rad;
+const PITCH = 21 * rad;
+
+function project([x, y, z]: P): [number, number] {
+  const x1 = x * Math.cos(YAW) + z * Math.sin(YAW);
+  const z1 = z * Math.cos(YAW) - x * Math.sin(YAW);
+  const y2 = y * Math.cos(PITCH) - z1 * Math.sin(PITCH);
+  const s = 1100 / (1100 - (y * Math.sin(PITCH) + z1 * Math.cos(PITCH)));
+  return [300 + x1 * s, 330 - y2 * s];
+}
+const n = (v: number) => v.toFixed(1);
+const path = (pts: P[]) => `M${pts.map((p) => project(p).map(n).join(" ")).join("L")}Z`;
+
+// A flat rectangle on the keyboard deck
+const deck = (x: number, z: number, w: number, d: number, y = 0) =>
+  path([[x, y, z], [x + w, y, z], [x + w, y, z + d], [x, y, z + d]]);
+// A point on the tilted screen: u across, v up from the hinge
+const lid = (u: number, v: number): P => [u, v * Math.cos(14 * rad), -105 - v * Math.sin(14 * rad)];
+const panel = (u: number, v: number, w: number, h: number) =>
+  path([lid(u, v), lid(u + w, v), lid(u + w, v + h), lid(u, v + h)]);
+// Maps a flat image onto the screen plane
+function onScreen(u: number, v: number, w: number, h: number, iw: number, ih: number) {
+  const o = project(lid(u, v + h));
+  const r = project(lid(u + w, v + h));
+  const b = project(lid(u, v));
+  return `matrix(${[(r[0] - o[0]) / iw, (r[1] - o[1]) / iw, (b[0] - o[0]) / ih, (b[1] - o[1]) / ih, o[0], o[1]].join(" ")})`;
+}
+
+const keys = [0, 1, 2, 3, 4].flatMap((row) =>
+  Array.from({ length: 13 }, (_, col) => deck(-143 + col * 22.2, -88 + row * 19, 19, 15.5, 1)),
+);
+
+function Disc({ r, y, h }: { r: number; y: number; h: number }) {
+  const ring = (level: number) =>
+    Array.from({ length: 72 }, (_, i): P => [r * Math.cos(i * 5 * rad), level, r * Math.sin(i * 5 * rad)]);
+  const top = ring(y).map(project);
+  const xs = top.map((p) => p[0]);
+  const left = top[xs.indexOf(Math.min(...xs))];
+  const right = top[xs.indexOf(Math.max(...xs))];
+  const drop = project([0, y - h, 0])[1] - project([0, y, 0])[1];
+  return (
+    <g stroke="#5fffd0" strokeWidth="1.2">
+      <path d={path(ring(y - h))} fill="url(#side)" />
+      <path d={`M${left.map(n)}L${right.map(n)}v${n(drop)}L${n(left[0])} ${n(left[1] + drop)}Z`} fill="url(#side)" stroke="none" />
+      <path d={path(ring(y))} fill="url(#glass)" />
+      <path d={path(ring(y).map(([a, b, c]): P => [a * 0.82, b, c * 0.82]))} fill="none" strokeOpacity=".35" />
+    </g>
+  );
+}
+
+const cubes = [[62, 78], [538, 190], [72, 420], [500, 470]];
 
 export function HeroArt() {
   return (
-    <svg viewBox="0 0 560 520" aria-hidden className="h-auto w-full drop-shadow-[0_0_30px_rgb(2_240_163/0.25)]">
-      <ellipse cx="290" cy="220" rx="265" ry="90" transform="rotate(-18 290 220)" fill="none" stroke="#02f0a3" strokeOpacity=".4" />
-      {slabs.map(({ y, w }) => (
-        <g key={y} stroke="#02f0a3" strokeWidth="2" strokeLinejoin="round">
-          <path d={`M${290 - w} ${y}L290 ${y + w * 0.36}V${y + w * 0.36 + 34}L${290 - w} ${y + 34}Z`} fill="#06261d" />
-          <path d={`M${290 + w} ${y}L290 ${y + w * 0.36}V${y + w * 0.36 + 34}L${290 + w} ${y + 34}Z`} fill="#041a14" />
-          <path d={`M290 ${y - w * 0.36}L${290 + w} ${y}L290 ${y + w * 0.36}L${290 - w} ${y}Z`} fill="#0a3a2c" />
-        </g>
-      ))}
-      <path d="M170 75L458 120L425 330L170 272Z" fill="#020806" stroke="#5fffd0" strokeWidth="5" strokeLinejoin="round" />
-      <g transform="matrix(1 .156 -.08 1 0 0)">
-        <image href="/brand/mark-dark.svg" x="230" y="100" width="170" height="71" />
-        <image href="/brand/wordmark-dark.svg" x="240" y="185" width="150" height="9" />
+    <svg viewBox="0 0 600 540" aria-hidden className="h-auto w-full overflow-visible">
+      <defs>
+        <radialGradient id="halo">
+          <stop stopColor="#02f0a3" stopOpacity=".5" />
+          <stop offset="1" stopColor="#02f0a3" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="glass" x2="1" y2="1">
+          <stop stopColor="#1d6b55" stopOpacity=".85" />
+          <stop offset=".5" stopColor="#06221a" stopOpacity=".9" />
+          <stop offset="1" stopColor="#02f0a3" stopOpacity=".45" />
+        </linearGradient>
+        <linearGradient id="side" x2="0" y2="1">
+          <stop stopColor="#0f4a39" />
+          <stop offset="1" stopColor="#02100c" />
+        </linearGradient>
+        <linearGradient id="metal" x2="1" y2="1">
+          <stop stopColor="#8fa8a2" />
+          <stop offset=".35" stopColor="#34514a" />
+          <stop offset="1" stopColor="#101f1b" />
+        </linearGradient>
+        <linearGradient id="screen" x2=".6" y2="1">
+          <stop stopColor="#0d3a2d" />
+          <stop offset=".55" stopColor="#020a08" />
+          <stop offset="1" stopColor="#041c15" />
+        </linearGradient>
+      </defs>
+
+      <ellipse cx="300" cy="300" rx="290" ry="240" fill="url(#halo)" opacity=".55" className="art-glow" />
+      <g transform="rotate(-16 300 270)" fill="none" stroke="#02f0a3">
+        <ellipse cx="300" cy="270" rx="290" ry="105" strokeOpacity=".2" />
+        <ellipse cx="300" cy="270" rx="290" ry="105" strokeWidth="3" strokeLinecap="round" pathLength="100" strokeDasharray="9 91" className="art-trail" />
       </g>
-      <path d="M170 272L425 330L330 390L75 314Z" fill="#12473a" stroke="#5fffd0" strokeWidth="3" strokeLinejoin="round" />
-      <path d="M175 285L390 334L322 373L111 312Z" fill="#05140f" />
-      <path d="M75 314L330 390V400L75 324ZM330 390L425 330V340L330 400Z" fill="#0c3228" />
-      {cubes.map(([x, y]) => (
-        <g key={x} transform={`translate(${x} ${y})`} fill="#02f0a3" stroke="#5fffd0" className="motion-safe:animate-pulse">
-          <path d="M0 -22L22 -11L0 0L-22 -11Z" fillOpacity=".5" />
-          <path d="M-22 -11L0 0V26L-22 15Z" fillOpacity=".25" />
-          <path d="M22 -11L0 0V26L22 15Z" fillOpacity=".12" />
+
+      <Disc r={245} y={-88} h={24} />
+      <Disc r={195} y={-48} h={14} />
+      <ellipse cx="300" cy="372" rx="165" ry="42" fill="url(#halo)" />
+
+      <g className="art-float">
+        {/* base */}
+        <path d={deck(-160, -105, 320, 215, -13)} fill="#0b1714" />
+        <path d={path([[-160, 0, 110], [160, 0, 110], [160, -13, 110], [-160, -13, 110]])} fill="url(#metal)" />
+        <path d={path([[160, 0, -105], [160, 0, 110], [160, -13, 110], [160, -13, -105]])} fill="#1b302a" />
+        <path d={deck(-160, -105, 320, 215)} fill="url(#metal)" stroke="#b9fff0" strokeWidth="1" />
+        <path d={deck(-148, -93, 296, 105)} fill="#06100d" />
+        {keys.map((d) => (
+          <path key={d} d={d} fill="#14241f" stroke="#2bd9a0" strokeOpacity=".45" strokeWidth=".6" />
+        ))}
+        <path d={deck(-58, 30, 116, 66)} fill="#fff" fillOpacity=".07" stroke="#9fd9c8" strokeOpacity=".5" />
+        <path d={deck(-160, 109, 320, 1)} stroke="#02f0a3" strokeWidth="2.5" />
+        {/* lid */}
+        <path d={panel(-160, 2, 320, 212)} fill="url(#metal)" stroke="#8fffe0" strokeWidth="2.5" strokeLinejoin="round" />
+        <path d={panel(-151, 12, 302, 193)} fill="url(#screen)" />
+        <image href="/brand/mark-dark.svg" width="200" height="76" transform={onScreen(-78, 70, 156, 60, 200, 76)} />
+        <image href="/brand/wordmark-dark.svg" width="440" height="26" transform={onScreen(-75, 45, 150, 9, 440, 26)} />
+        <path d={path([lid(-151, 205), lid(-20, 205), lid(-105, 12), lid(-151, 12)])} fill="#fff" opacity=".05" />
+      </g>
+
+      {cubes.map(([x, y], i) => (
+        <g key={x} transform={`translate(${x} ${y}) scale(${i % 2 ? 0.75 : 1})`}>
+          <g className="art-cube" style={{ animationDelay: `${i * -1.7}s` }} fill="#02f0a3" stroke="#8fffe0">
+            <path d="M0 -24L22 -12L0 0L-22 -12Z" fillOpacity=".45" />
+            <path d="M-22 -12L0 0V26L-22 14Z" fillOpacity=".22" />
+            <path d="M22 -12L0 0V26L22 14Z" fillOpacity=".1" />
+          </g>
         </g>
       ))}
     </svg>

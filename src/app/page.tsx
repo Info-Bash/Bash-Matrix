@@ -11,6 +11,7 @@ export default function Home() {
       <div className="hero-backdrop overflow-hidden">
         <Header />
         <main id="main">
+          <div aria-hidden className="particles" />
           <Hero />
           <TechStrip />
         </main>

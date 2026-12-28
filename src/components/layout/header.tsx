@@ -19,7 +19,7 @@ export function Header() {
         <nav
           id="main-nav"
           aria-label="Main"
-          className={`${open ? "flex" : "hidden"} border-line bg-surface absolute inset-x-4 top-full flex-col gap-1 rounded-2xl border p-4 xl:static xl:flex xl:flex-row xl:border-0 xl:bg-transparent xl:p-0`}
+          className={`${open ? "flex" : "hidden"} glass absolute inset-x-4 top-full flex-col gap-1 rounded-2xl border p-4 xl:static xl:flex xl:flex-row xl:rounded-full xl:p-1`}
         >
           {navLinks.map(({ label, href }) => (
             <Link

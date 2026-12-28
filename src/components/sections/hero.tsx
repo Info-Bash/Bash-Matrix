@@ -1,4 +1,4 @@
-import { ArrowRight, ChartNoAxesCombined, Play, Users } from "lucide-react";
+import { ArrowRight, ChartNoAxesCombined, Users } from "lucide-react";
 import Link from "next/link";
 import { HeroArt } from "./hero-art";
 
@@ -10,7 +10,7 @@ const stats = [
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-6 pb-16 sm:px-8 lg:grid-cols-2">
-      <div>
+      <div className="hero-enter">
         <p className="border-line bg-surface inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm">
           <span className="bg-accent shadow-glow size-2.5 rounded-full" /> Innovative Web Solutions
         </p>
@@ -21,23 +21,20 @@ export function Hero() {
           We design, develop and scale exceptional digital experiences for forward-thinking businesses.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-6">
-          <Link href="/#contact" className="bg-accent text-on-accent shadow-glow flex items-center gap-3 rounded-full px-8 py-4 font-semibold transition-transform hover:-translate-y-0.5">
-            Get Started <ArrowRight aria-hidden className="size-5" />
+          <Link href="/#contact" className="group bg-accent text-on-accent shadow-glow flex items-center gap-3 rounded-full px-8 py-4 font-semibold transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_36px_rgb(2_240_163/0.6)]">
+            Get Started <ArrowRight aria-hidden className="size-5 transition-transform group-hover:translate-x-1" />
           </Link>
-          <Link href="/#portfolio" className="flex items-center gap-3 font-semibold">
-            <span className="border-accent text-accent grid size-14 place-items-center rounded-full border">
-              <Play aria-hidden className="size-5 fill-current" />
-            </span>
-            See Our Work
+          <Link href="/#services" className="group hover:text-accent flex items-center gap-2 py-3 font-semibold transition-colors">
+            Explore Services <ArrowRight aria-hidden className="text-accent size-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
       </div>
 
-      <div className="relative lg:pl-24">
+      <div className="art-enter relative lg:pl-36">
         <HeroArt />
         <ul className="mt-4 grid grid-cols-2 gap-4 lg:absolute lg:top-1/2 lg:left-0 lg:mt-0 lg:w-40 lg:-translate-y-1/2 lg:grid-cols-1">
           {stats.map(({ icon: Icon, value, label }) => (
-            <li key={label} className="border-line bg-surface/80 shadow-glow rounded-2xl border p-4 backdrop-blur">
+            <li key={label} className="glass rounded-2xl p-4 transition-transform duration-300 hover:-translate-y-1">
               <Icon aria-hidden className="text-accent size-8" />
               <p className="mt-3 text-2xl font-bold">{value}</p>
               <p className="text-muted text-sm">{label}</p>
