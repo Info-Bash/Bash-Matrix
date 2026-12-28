@@ -51,3 +51,12 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Hero backdrop: emerald light over a faint grid, in both themes */
+.hero-backdrop {
+  background-image:
+    radial-gradient(ellipse at 75% 40%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%),
+    linear-gradient(color-mix(in srgb, var(--accent) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 6%, transparent) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}

@@ -1,16 +1,20 @@
-import { Logo } from "@/components/brand/logo";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { Header } from "@/components/layout/header";
+import { Hero } from "@/components/sections/hero";
+import { TechStrip } from "@/components/sections/tech-strip";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata();
 
-// Temporary holding page: replace when the homepage sections are built
 export default function Home() {
   return (
-    <main id="main" className="flex flex-1 flex-col items-center justify-center gap-6 p-6 text-center">
-      <h1><Logo /></h1>
-      <p className="text-muted">Website in progress.</p>
-      <ThemeToggle />
-    </main>
+    <>
+      <div className="hero-backdrop overflow-hidden">
+        <Header />
+        <main id="main">
+          <Hero />
+          <TechStrip />
+        </main>
+      </div>
+    </>
   );
 }

@@ -1,12 +1,14 @@
 import Image from "next/image";
 
-/** Official artwork. CSS picks the variant, so there is no hydration mismatch. */
-export function Logo({ className = "" }: { className?: string }) {
-  const size = "h-auto w-44";
+/** Official artwork: mark | wordmark. CSS picks the theme variant. */
+export function Logo() {
   return (
-    <span className={`inline-block ${className}`}>
-      <Image src="/brand/wordmark-dark.svg" alt="BASH MATRIX" width={440} height={26} loading="eager" className={`${size} hidden dark:block`} />
-      <Image src="/brand/wordmark-light.svg" alt="BASH MATRIX" width={440} height={26} loading="eager" className={`${size} dark:hidden`} />
+    <span className="flex items-center gap-3 sm:gap-4">
+      <Image src="/brand/mark-dark.svg" alt="" width={200} height={83} loading="eager" className="hidden h-9 w-auto sm:h-11 dark:block" />
+      <Image src="/brand/mark-light.svg" alt="" width={200} height={200} loading="eager" className="size-11 dark:hidden" />
+      <span className="bg-line h-9 w-px" />
+      <Image src="/brand/wordmark-dark.svg" alt="BASH MATRIX" width={440} height={26} loading="eager" className="hidden h-auto w-32 sm:w-44 dark:block" />
+      <Image src="/brand/wordmark-light.svg" alt="BASH MATRIX" width={440} height={26} loading="eager" className="h-auto w-32 sm:w-44 dark:hidden" />
     </span>
   );
 }
