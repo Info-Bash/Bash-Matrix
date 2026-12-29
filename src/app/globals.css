@@ -93,7 +93,6 @@
 }
 .backdrop-dots-left { top: 0; left: 0; mask-image: radial-gradient(ellipse at 0 0, #000, transparent 70%); }
 .backdrop-dots-right { right: 0; bottom: 0; mask-image: radial-gradient(ellipse at 100% 100%, #000 20%, transparent 70%); }
-.backdrop-nodes { filter: drop-shadow(0 0 6px var(--accent)); }
 .backdrop-edge {
   inset: auto 0 0;
   height: 2px;
@@ -103,7 +102,6 @@
 
 /* phones: keep decoration behind the artwork, away from text and buttons */
 @media (width < 64rem) {
-  .backdrop > svg { display: none; }
   .backdrop-glow {
     background:
       radial-gradient(ellipse 75% 24% at 50% 74%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%);
@@ -112,10 +110,15 @@
   .backdrop-dots { height: 11rem; opacity: 0.45; }
 }
 
+/* desktop: fewer, fainter, smaller dot patches */
+@media (width >= 64rem) {
+  .backdrop-dots { width: 20rem; height: 12rem; background-size: 24px 24px; opacity: 0.3; }
+}
+.badge-dot { box-shadow: 0 0 10px 1px var(--accent); }
+
 .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
 .marquee-track { display: flex; width: max-content; min-width: 100%; }
 .marquee-row { display: flex; flex-shrink: 0; justify-content: space-around; gap: 1rem; padding: 0.25rem 0.5rem; }
-.marquee-pause:focus-within { outline: 2px solid var(--accent); }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-enter > *, .art-enter { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -123,14 +126,14 @@
   .hero-enter > :nth-child(3) { animation-delay: 0.2s; }
   .hero-enter > :nth-child(4) { animation-delay: 0.3s; }
   .art-enter { animation-delay: 0.25s; }
+  .badge-dot { animation: dot-pulse 2.4s ease-in-out infinite; }
   .art-float { animation: float 7s ease-in-out infinite; }
   .art-cube { animation: float 5.5s ease-in-out infinite; }
   .art-glow { animation-name: pulse-soft; animation-duration: 5s; animation-iteration-count: infinite; }
   .art-trail { animation: trail 9s linear infinite; }
-  .backdrop-glow, .backdrop-nodes { animation: pulse-soft 7s ease-in-out infinite; }
+  .backdrop-glow { animation: pulse-soft 7s ease-in-out infinite; }
   .marquee-track { animation: marquee 30s linear infinite; }
-  .marquee:hover .marquee-track,
-  section:has(.marquee-pause input:checked) .marquee-track { animation-play-state: paused; }
+  .marquee:hover .marquee-track  { animation-play-state: paused; }
 }
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { width: auto; }
@@ -143,3 +146,4 @@
 @keyframes pulse-soft { 50% { opacity: 0.75; } }
 @keyframes trail { to { stroke-dashoffset: -100; } }
 @keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes dot-pulse { 50% { opacity: 0.45; box-shadow: 0 0 3px 0 var(--accent); } }

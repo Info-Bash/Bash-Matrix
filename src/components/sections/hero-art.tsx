@@ -57,6 +57,22 @@ function Disc({ r, y, h }: { r: number; y: number; h: number }) {
   );
 }
 
+function Orbit({ half, near = false }: { half: string; near?: boolean }) {
+  return (
+    <g transform="rotate(-9 300 345)" fill="none" stroke="#02f0a3" strokeLinecap="round">
+      <path d={half} strokeOpacity={near ? 0.35 : 0.2} />
+      <path
+        d={half}
+        strokeWidth="2.5"
+        pathLength="100"
+        strokeDasharray="22 78"
+        className="art-trail drop-shadow-[0_0_5px_#02f0a3]"
+        style={{ animationDelay: near ? "-4.5s" : "0s" }}
+      />
+    </g>
+  );
+}
+
 const cubes = [[92, 165], [540, 150], [66, 500], [522, 478]];
 
 export function HeroArt() {
@@ -89,10 +105,7 @@ export function HeroArt() {
       </defs>
 
       <ellipse cx="300" cy="300" rx="290" ry="240" fill="url(#halo)" opacity=".55" className="art-glow" />
-      <g transform="rotate(-16 300 270)" fill="none" stroke="#02f0a3">
-        <ellipse cx="300" cy="270" rx="290" ry="105" strokeOpacity=".2" />
-        <ellipse cx="300" cy="270" rx="290" ry="105" strokeWidth="3" strokeLinecap="round" pathLength="100" strokeDasharray="9 91" className="art-trail" />
-      </g>
+      <Orbit half="M42 345A258 82 0 0 1 558 345" />
 
       <ellipse cx="300" cy="475" rx="270" ry="65" fill="url(#halo)" opacity=".7" />
       <Disc r={248} y={-92} h={28} />
@@ -120,6 +133,8 @@ export function HeroArt() {
         <image href="/brand/wordmark-dark.svg" width="440" height="26" transform={onScreen(-75, 45, 150, 9, 440, 26)} />
         <path d={path([lid(-151, 205), lid(-20, 205), lid(-105, 12), lid(-151, 12)])} fill="#fff" opacity=".05" />
       </g>
+
+      <Orbit half="M558 345A258 82 0 0 1 42 345" near />
 
       {cubes.map(([x, y], i) => (
         <g key={x} transform={`translate(${x} ${y}) scale(${i % 2 ? 0.75 : 1})`}>

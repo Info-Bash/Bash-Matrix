@@ -12,7 +12,7 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="mx-auto grid max-w-7xl items-center gap-2 px-4 pt-4 pb-7 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-6 lg:pt-6 lg:pb-12">
       <div className="hero-enter">
         <p className="border-line bg-surface inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm">
-          <span className="bg-accent shadow-glow size-2.5 rounded-full" /> Innovative Web Solutions
+          <span aria-hidden className="badge-dot bg-accent size-2.5 rounded-full" /> Innovative Web Solutions
         </p>
         <h1 id="hero-title" className="mt-6 text-5xl leading-[1.05] font-bold tracking-tight sm:text-6xl lg:text-5xl xl:text-7xl">
           Transform Your Vision into <span className="text-accent block">Digital Reality</span>
@@ -34,7 +34,7 @@ export function Hero() {
         <div className="-mx-2 sm:mx-0">
           <HeroArt />
         </div>
-        <ul className="relative mt-1 grid grid-cols-2 gap-3 lg:absolute lg:top-1/2 lg:left-0 lg:mt-0 lg:w-40 lg:-translate-y-1/2 lg:grid-cols-1 lg:gap-4">
+        <ul className="relative z-10 mt-6 grid grid-cols-2 gap-3 lg:absolute lg:top-1/2 lg:left-0 lg:mt-0 lg:w-40 lg:-translate-y-1/2 lg:grid-cols-1 lg:gap-4">
           {stats.map(({ icon: Icon, value, label }) => (
             <li key={label} className="glass flex items-center gap-3 rounded-2xl p-3 transition-transform duration-300 hover:-translate-y-1 lg:block lg:p-4 lg:even:translate-x-8">
               <Icon aria-hidden className="text-accent size-7 shrink-0 lg:size-8" />

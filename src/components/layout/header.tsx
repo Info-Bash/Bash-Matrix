@@ -37,7 +37,7 @@ export function Header() {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <ThemeToggle />
-          <Link href="/#contact" className="border-accent shadow-glow hidden h-12 items-center gap-2 rounded-full border px-6 text-sm font-semibold md:flex">
+          <Link href="/#contact" className="border-accent bg-surface/90 shadow-glow backdrop-blur-md hidden h-12 items-center gap-2 rounded-full border px-6 text-sm font-semibold md:flex">
             Let’s Talk <ArrowRight aria-hidden className="text-accent size-4" />
           </Link>
           <button
