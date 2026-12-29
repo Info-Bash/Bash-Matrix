@@ -1,6 +1,7 @@
 import { Header } from "@/components/layout/header";
 import { HeroBackdrop } from "@/components/sections/hero-backdrop";
 import { Hero } from "@/components/sections/hero";
+import { ServicesSection } from "@/components/sections/services/services-section";
 import { TechStrip } from "@/components/sections/tech-strip";
 import { createMetadata } from "@/lib/seo";
 
@@ -17,6 +18,7 @@ export default function Home() {
             <Hero />
           </div>
           <TechStrip />
+          <ServicesSection />
         </main>
       </div>
     </>
