@@ -34,7 +34,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label="Switch colour theme"
-      className="border-line text-accent grid size-11 cursor-pointer place-items-center rounded-full border"
+      className="border-line text-accent grid size-11 cursor-pointer xl:size-12 place-items-center rounded-full border"
     >
       <Sun aria-hidden className="hidden size-5 dark:block" />
       <Moon aria-hidden className="size-5 dark:hidden" />

@@ -47,15 +47,21 @@ function Disc({ r, y, h }: { r: number; y: number; h: number }) {
       <path d={`M${left.map(n)}L${right.map(n)}v${n(drop)}L${n(left[0])} ${n(left[1] + drop)}Z`} fill="url(#side)" stroke="none" />
       <path d={path(ring(y))} fill="url(#glass)" />
       <path d={path(ring(y).map(([a, b, c]): P => [a * 0.82, b, c * 0.82]))} fill="none" strokeOpacity=".35" />
+      {/* bright rim on the front edge */}
+      <path
+        d={`M${ring(y - h / 2).slice(2, 35).map((p) => project(p).map(n).join(" ")).join("L")}`}
+        fill="none" stroke="#02f0a3" strokeWidth="3" strokeLinecap="round"
+        className="drop-shadow-[0_0_6px_#02f0a3]"
+      />
     </g>
   );
 }
 
-const cubes = [[62, 78], [538, 190], [72, 420], [500, 470]];
+const cubes = [[92, 165], [540, 150], [66, 500], [522, 478]];
 
 export function HeroArt() {
   return (
-    <svg viewBox="0 0 600 540" aria-hidden className="h-auto w-full overflow-visible">
+    <svg viewBox="22 52 556 498" aria-hidden className="h-auto w-full overflow-visible">
       <defs>
         <radialGradient id="halo">
           <stop stopColor="#02f0a3" stopOpacity=".5" />
@@ -88,9 +94,12 @@ export function HeroArt() {
         <ellipse cx="300" cy="270" rx="290" ry="105" strokeWidth="3" strokeLinecap="round" pathLength="100" strokeDasharray="9 91" className="art-trail" />
       </g>
 
-      <Disc r={245} y={-88} h={24} />
-      <Disc r={195} y={-48} h={14} />
-      <ellipse cx="300" cy="372" rx="165" ry="42" fill="url(#halo)" />
+      <ellipse cx="300" cy="475" rx="270" ry="65" fill="url(#halo)" opacity=".7" />
+      <Disc r={248} y={-92} h={28} />
+      <Disc r={205} y={-58} h={14} />
+      <Disc r={168} y={-38} h={8} />
+      <ellipse cx="300" cy="372" rx="175" ry="44" fill="url(#halo)" />
+      <ellipse cx="305" cy="368" rx="135" ry="24" fill="#000" opacity=".45" className="blur-md" />
 
       <g className="art-float">
         {/* base */}

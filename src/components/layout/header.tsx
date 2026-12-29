@@ -19,7 +19,7 @@ export function Header() {
         <nav
           id="main-nav"
           aria-label="Main"
-          className={`${open ? "flex" : "hidden"} glass absolute inset-x-4 top-full flex-col gap-1 rounded-2xl border p-4 xl:static xl:flex xl:flex-row xl:rounded-full xl:p-1`}
+          className={`${open ? "flex" : "hidden"} glass absolute inset-x-4 top-full flex-col gap-1 rounded-2xl border p-4 xl:static xl:flex xl:h-12 xl:flex-row xl:items-center xl:rounded-full xl:p-1`}
         >
           {navLinks.map(({ label, href }) => (
             <Link
@@ -27,7 +27,7 @@ export function Header() {
               href={href}
               onClick={close}
               aria-current={href === "/" ? "page" : undefined}
-              className="hover:text-accent aria-[current]:border-accent aria-[current]:shadow-glow flex items-center gap-1 rounded-full border border-transparent px-5 py-2.5 text-sm font-medium transition-colors"
+              className="hover:text-accent aria-[current]:border-accent aria-[current]:shadow-glow flex items-center gap-1 rounded-full border border-transparent px-5 py-2.5 text-sm xl:h-full xl:px-4 2xl:px-5 font-medium transition-colors"
             >
               {label}
               {label === "Services" && <ChevronDown aria-hidden className="size-4" />}
@@ -37,7 +37,7 @@ export function Header() {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <ThemeToggle />
-          <Link href="/#contact" className="border-accent shadow-glow hidden items-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold md:flex">
+          <Link href="/#contact" className="border-accent shadow-glow hidden h-12 items-center gap-2 rounded-full border px-6 text-sm font-semibold md:flex">
             Let’s Talk <ArrowRight aria-hidden className="text-accent size-4" />
           </Link>
           <button

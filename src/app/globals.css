@@ -40,20 +40,12 @@
 }
 
 @layer base {
-  body {
-    background: var(--background);
-    color: var(--foreground);
-  }
-  :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
+  body { background: var(--background); color: var(--foreground); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
@@ -66,213 +58,88 @@
     border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
     background: color-mix(in srgb, var(--surface) 62%, transparent);
     backdrop-filter: blur(14px);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.09),
-      var(--glow);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09), var(--glow);
   }
 }
 
-.hero-backdrop {
-  position: relative;
-  isolation: isolate;
-}
-:root:not([data-theme="light"]) .hero-backdrop {
-  background-color: #010806;
-}
+.hero-backdrop { position: relative; isolation: isolate; }
+:root:not([data-theme="light"]) .hero-backdrop { background-color: #010806; }
 
-.backdrop {
-  position: absolute;
-  inset: -7rem 0 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-.backdrop > div {
-  position: absolute;
-}
+.backdrop { position: absolute; inset: -7rem 0 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.backdrop > div { position: absolute; }
 /* light from behind the laptop and from the lower left corner */
 .backdrop-glow {
   inset: 0;
   background:
-    radial-gradient(
-      ellipse 38% 55% at 76% 55%,
-      color-mix(in srgb, var(--accent) 24%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 28% 38% at 0% 92%,
-      color-mix(in srgb, var(--accent) 30%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 30% 40% at 100% 12%,
-      color-mix(in srgb, var(--accent) 12%, transparent),
-      transparent 70%
-    );
+    radial-gradient(ellipse 38% 55% at 76% 55%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%),
+    radial-gradient(ellipse 28% 38% at 0% 92%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 40% at 100% 12%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%);
 }
 /* angled floor grid that fades towards the horizon */
 .backdrop-floor {
   inset: 38% -50% -45%;
   background-image:
-    linear-gradient(
-      color-mix(in srgb, var(--accent) 24%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--accent) 24%, transparent) 1px,
-      transparent 1px
-    );
+    linear-gradient(color-mix(in srgb, var(--accent) 24%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) 1px, transparent 1px);
   background-size: 62px 62px;
   transform: perspective(700px) rotateX(58deg) rotateZ(-24deg);
-  mask-image: radial-gradient(
-    ellipse 45% 55% at 58% 55%,
-    #000,
-    transparent 75%
-  );
+  mask-image: radial-gradient(ellipse 45% 55% at 58% 55%, #000, transparent 75%);
 }
 .backdrop-dots {
   width: min(34rem, 55%);
   height: 20rem;
-  background-image: radial-gradient(
-    color-mix(in srgb, var(--accent) 65%, transparent) 1.4px,
-    transparent 2px
-  );
+  background-image: radial-gradient(color-mix(in srgb, var(--accent) 65%, transparent) 1.4px, transparent 2px);
   background-size: 15px 15px;
 }
-.backdrop-dots-left {
-  top: 0;
-  left: 0;
-  mask-image: radial-gradient(ellipse at 0 0, #000, transparent 70%);
-}
-.backdrop-dots-right {
-  right: 0;
-  bottom: 0;
-  mask-image: radial-gradient(ellipse at 100% 100%, #000 20%, transparent 70%);
-}
-.backdrop-nodes {
-  filter: drop-shadow(0 0 6px var(--accent));
-}
+.backdrop-dots-left { top: 0; left: 0; mask-image: radial-gradient(ellipse at 0 0, #000, transparent 70%); }
+.backdrop-dots-right { right: 0; bottom: 0; mask-image: radial-gradient(ellipse at 100% 100%, #000 20%, transparent 70%); }
+.backdrop-nodes { filter: drop-shadow(0 0 6px var(--accent)); }
 .backdrop-edge {
   inset: auto 0 0;
   height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--accent) 12%,
-    color-mix(in srgb, var(--accent) 35%, transparent) 50%,
-    var(--accent) 88%,
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, var(--accent) 12%, color-mix(in srgb, var(--accent) 35%, transparent) 50%, var(--accent) 88%, transparent);
   box-shadow: 0 0 22px 3px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
-.marquee {
-  overflow: hidden;
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
-  );
+/* phones: keep decoration behind the artwork, away from text and buttons */
+@media (width < 64rem) {
+  .backdrop > svg { display: none; }
+  .backdrop-glow {
+    background:
+      radial-gradient(ellipse 75% 24% at 50% 74%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%);
+  }
+  .backdrop-floor { inset: 62% -60% -20%; opacity: 0.6; }
+  .backdrop-dots { height: 11rem; opacity: 0.45; }
 }
-.marquee-track {
-  display: flex;
-  width: max-content;
-  min-width: 100%;
-}
-.marquee-row {
-  display: flex;
-  flex-shrink: 0;
-  justify-content: space-around;
-  gap: 3.5rem;
-  padding: 0.25rem 1.75rem;
-}
-.marquee-pause:focus-within {
-  outline: 2px solid var(--accent);
-}
+
+.marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.marquee-track { display: flex; width: max-content; min-width: 100%; }
+.marquee-row { display: flex; flex-shrink: 0; justify-content: space-around; gap: 1rem; padding: 0.25rem 0.5rem; }
+.marquee-pause:focus-within { outline: 2px solid var(--accent); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-enter > *,
-  .art-enter {
-    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-  .hero-enter > :nth-child(2) {
-    animation-delay: 0.1s;
-  }
-  .hero-enter > :nth-child(3) {
-    animation-delay: 0.2s;
-  }
-  .hero-enter > :nth-child(4) {
-    animation-delay: 0.3s;
-  }
-  .art-enter {
-    animation-delay: 0.25s;
-  }
-  .art-float {
-    animation: float 7s ease-in-out infinite;
-  }
-  .art-cube {
-    animation: float 5.5s ease-in-out infinite;
-  }
-  .art-glow {
-    animation-name: pulse-soft;
-    animation-duration: 5s;
-    animation-iteration-count: infinite;
-  }
-  .art-trail {
-    animation: trail 9s linear infinite;
-  }
-  .backdrop-glow,
-  .backdrop-nodes {
-    animation: pulse-soft 7s ease-in-out infinite;
-  }
-  .marquee-track {
-    animation: marquee 30s linear infinite;
-  }
+  .hero-enter > *, .art-enter { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .hero-enter > :nth-child(2) { animation-delay: 0.1s; }
+  .hero-enter > :nth-child(3) { animation-delay: 0.2s; }
+  .hero-enter > :nth-child(4) { animation-delay: 0.3s; }
+  .art-enter { animation-delay: 0.25s; }
+  .art-float { animation: float 7s ease-in-out infinite; }
+  .art-cube { animation: float 5.5s ease-in-out infinite; }
+  .art-glow { animation-name: pulse-soft; animation-duration: 5s; animation-iteration-count: infinite; }
+  .art-trail { animation: trail 9s linear infinite; }
+  .backdrop-glow, .backdrop-nodes { animation: pulse-soft 7s ease-in-out infinite; }
+  .marquee-track { animation: marquee 30s linear infinite; }
   .marquee:hover .marquee-track,
-  section:has(.marquee-pause input:checked) .marquee-track {
-    animation-play-state: paused;
-  }
+  section:has(.marquee-pause input:checked) .marquee-track { animation-play-state: paused; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    width: auto;
-  }
-  .marquee-row {
-    flex-shrink: 1;
-    flex-wrap: wrap;
-    width: 100%;
-  }
-  .marquee-copy {
-    display: none;
-  }
+  .marquee-track { width: auto; }
+  .marquee-row { flex-shrink: 1; flex-wrap: wrap; width: 100%; }
+  .marquee-copy { display: none; }
 }
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(22px);
-  }
-}
-@keyframes float {
-  50% {
-    transform: translateY(-10px);
-  }
-}
-@keyframes pulse-soft {
-  50% {
-    opacity: 0.75;
-  }
-}
-@keyframes trail {
-  to {
-    stroke-dashoffset: -100;
-  }
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+@keyframes float { 50% { transform: translateY(-10px); } }
+@keyframes pulse-soft { 50% { opacity: 0.75; } }
+@keyframes trail { to { stroke-dashoffset: -100; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
