@@ -1,6 +1,8 @@
 import { Header } from "@/components/layout/header";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { DevelopmentApproaches } from "@/components/sections/web-development/development-approaches";
 import { WebDevelopmentHero } from "@/components/sections/web-development/hero";
+import { WhatWeBuild } from "@/components/sections/web-development/what-we-build";
 import { WhyWebsite } from "@/components/sections/web-development/why-website";
 import { createMetadata } from "@/lib/seo";
 
@@ -19,6 +21,8 @@ export default function WebDevelopmentPage() {
       <main id="main" className="flex flex-1 flex-col">
         <WebDevelopmentHero />
         <WhyWebsite />
+        <WhatWeBuild />
+        <DevelopmentApproaches />
       </main>
     </>
   );
