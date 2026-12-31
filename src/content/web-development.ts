@@ -73,3 +73,28 @@ export const faqs = [
   { id: "maintenance", question: "Do you provide website maintenance after launch?", answer: "Yes. We offer optional website maintenance and technical support, which can include updates, security monitoring, bug fixes and performance optimisation." },
   { id: "redesign", question: "Can you redesign or improve an existing website?", answer: "Yes. We can help improve existing websites through redesigns, functionality enhancements, performance improvements and technical updates, depending on the project's requirements." },
 ] as const;
+
+export const featuredProjects = [
+  {
+    name: "Animal Solutions Group",
+    category: "Animal Health & Product Solutions",
+    description: "A professional WordPress website presenting animal health products and specialised solutions for independent retailers, zoos and aquariums.",
+    features: ["Reptile and fish product focus", "Bulk and volume pricing information", "Product catalogue and customer accounts", "Testimonials and contact details"],
+    platform: "WordPress",
+    url: "https://www.animalsolutionsgroup.com/",
+    image: "/images/projects/animal-solutions.webp",
+    alt: "Animal Solutions Group homepage: aquarium hero reading Innovative Solutions for Animal Health & Wellness",
+    tint: "#2585d0",
+  },
+  {
+    name: "Custom Handiwork",
+    category: "Residential Home Services",
+    description: "A modern service-business website designed to present residential improvement solutions, showcase service offerings and encourage potential customers to request quotations.",
+    features: ["Prominent service showcase", "Individual service categories", "Quote-request calls to action", "Customer reviews and contact details"],
+    platform: null,
+    url: "https://customhandiwork.vercel.app/",
+    image: "/images/projects/custom-handiwork.webp",
+    alt: "Custom Handiwork homepage: living room hero reading Exquisite Comfort with a Get a Quote button",
+    tint: "#8b3d22",
+  },
+] as const;

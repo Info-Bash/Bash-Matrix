@@ -4,6 +4,7 @@ import { CapabilitiesShowcase } from "@/components/sections/web-development/capa
 import { DevelopmentApproaches } from "@/components/sections/web-development/development-approaches";
 import { DevelopmentProcess } from "@/components/sections/web-development/development-process";
 import { Faq } from "@/components/sections/web-development/faq";
+import { FeaturedProjects } from "@/components/sections/web-development/featured-projects";
 import { WebDevelopmentHero } from "@/components/sections/web-development/hero";
 import { WhyBashMatrix } from "@/components/sections/web-development/why-bash-matrix";
 import { WhatWeBuild } from "@/components/sections/web-development/what-we-build";
@@ -31,6 +32,7 @@ export default function WebDevelopmentPage() {
         <DevelopmentProcess />
         <WhyBashMatrix />
         <Faq />
+        <FeaturedProjects />
       </main>
     </>
   );
