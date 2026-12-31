@@ -96,24 +96,26 @@ const Monitor = () => (
   </Window>
 );
 
-const visuals: Record<string, { Art: () => ReactNode; label: string; chip: LucideIcon }> = {
-  "web-development": { Art: Website, label: "Illustration of a business website in a browser window", chip: CodeXml },
-  "ecommerce-solutions": { Art: Store, label: "Illustration of an online store with products, cart and checkout", chip: ShoppingBag },
-  "web-applications": { Art: Dashboard, label: "Illustration of an application dashboard with charts and panels", chip: Lock },
-  "cloud-solutions": { Art: Network, label: "Illustration of a cloud connected to servers and databases", chip: Server },
-  "website-maintenance": { Art: Monitor, label: "Illustration of a website health and security monitor", chip: Wrench },
+const visuals: Record<string, { Art: () => ReactNode; label: string; chip: LucideIcon; light: string }> = {
+  "web-development": { Art: Website, label: "Illustration of a business website in a browser window", chip: CodeXml, light: "inset-x-4 top-8 bottom-10" },
+  "ecommerce-solutions": { Art: Store, label: "Illustration of an online store with products, cart and checkout", chip: ShoppingBag, light: "inset-x-6 top-1/4 bottom-4" },
+  "web-applications": { Art: Dashboard, label: "Illustration of an application dashboard with charts and panels", chip: Lock, light: "inset-x-0 top-12 bottom-12" },
+  "cloud-solutions": { Art: Network, label: "Illustration of a cloud connected to servers and databases", chip: Server, light: "inset-x-10 top-2 bottom-1/4" },
+  "website-maintenance": { Art: Monitor, label: "Illustration of a website health and security monitor", chip: Wrench, light: "inset-x-8 top-10 bottom-8" },
 };
 
 export function ServiceVisual({ slug }: { slug: string }) {
-  const { Art, label, chip: Chip } = visuals[slug];
+  const { Art, label, chip: Chip, light } = visuals[slug];
   return (
     <div role="img" aria-label={label} className="relative px-2 py-6 [perspective:1000px]">
-      <div aria-hidden className="bg-accent/20 absolute inset-6 rounded-full blur-3xl" />
+      {/* soft light shaped to each visual */}
+      <div aria-hidden className={`bg-accent/15 absolute rounded-full blur-3xl ${light}`} />
       <div aria-hidden className="svc-float relative">
         <div className="[transform:rotateY(-7deg)_rotateX(3deg)]"><Art /></div>
       </div>
       <span aria-hidden className="svc-chip glass text-accent absolute top-0 right-0 grid size-12 place-items-center rounded-xl"><Chip className="size-6" /></span>
-      <span aria-hidden className="bg-accent shadow-glow absolute bottom-1 left-1/2 h-1 w-2/3 -translate-x-1/2 rounded-full opacity-60" />
+      {/* diffuse light beneath, so the window reads as suspended */}
+      <span aria-hidden className="bg-accent/30 absolute inset-x-12 bottom-0 h-4 rounded-full blur-xl" />
     </div>
   );
 }

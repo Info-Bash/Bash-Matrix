@@ -201,21 +201,22 @@ html { scroll-padding-top: 5.5rem; }
   filter: drop-shadow(0 0 5px var(--accent));
 }
 
-/* technology backdrop inside the featured panel */
-.panel-tech { position: relative; isolation: isolate; overflow: hidden; }
-.panel-tech::before, .panel-tech::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.panel-tech::before {
+/* ambient emerald atmosphere inside the featured panel: light only, no patterns */
+.panel-tech {
+  --glow-at: 50% 78%; /* the visual sits at the bottom until the panel splits in two */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background:
-    radial-gradient(ellipse 55% 55% at 72% 50%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 70%),
-    radial-gradient(ellipse 45% 40% at 0% 100%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 70%),
-    repeating-radial-gradient(circle at 100% 100%, transparent 0 43px, color-mix(in srgb, var(--accent) 9%, transparent) 44px 45px);
+    radial-gradient(ellipse 90% 45% at var(--glow-at), color-mix(in srgb, var(--accent) 13%, transparent), transparent 72%),
+    radial-gradient(ellipse 80% 55% at 0% 105%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 100% -5%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 70%),
+    linear-gradient(160deg, var(--panel-top), var(--panel-bottom));
 }
-.panel-tech::after {
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--accent) 11%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--accent) 11%, transparent) 1px, transparent 1px);
-  background-size: 34px 34px;
-  mask-image: radial-gradient(ellipse at 75% 30%, #000, transparent 70%);
+:root { --panel-top: #03100c; --panel-bottom: #010605; }
+:root[data-theme="light"] { --panel-top: #ffffff; --panel-bottom: #f1f8f5; }
+@media (width >= 80rem) {
+  .panel-tech { --glow-at: 73% 50%; }
 }
 
 [data-reveal-state="hidden"] { opacity: 0; translate: 0 28px; }
