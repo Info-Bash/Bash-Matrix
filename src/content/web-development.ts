@@ -53,3 +53,11 @@ export const processStages = [
 ] as const;
 
 export type ProcessStageId = (typeof processStages)[number]["id"];
+
+export const differentiators = [
+  { id: "needs", title: "Solutions Built Around Your Needs", text: "We take time to understand your business and develop solutions that align with your specific goals and requirements." },
+  { id: "flexibility", title: "Technical Flexibility", text: "From WordPress to custom development, we choose suitable technologies based on what your project actually needs." },
+  { id: "communication", title: "Clear Communication", text: "Stay informed throughout your project with clear discussions, updates and collaborative decision-making." },
+  { id: "detail", title: "Attention to Detail", text: "We pay attention to the details that make a website functional, polished and enjoyable to use." },
+  { id: "support", title: "Support Beyond Launch", text: "Optional maintenance and technical support help clients keep their websites running and evolving after delivery." },
+] as const;
