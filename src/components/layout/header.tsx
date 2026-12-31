@@ -2,6 +2,7 @@
 
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import { Logo } from "@/components/brand/logo";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
@@ -15,6 +16,7 @@ function subscribeScroll(onChange: () => void) {
 export function Header() {
   const scrolled = useSyncExternalStore(subscribeScroll, () => scrollY > 8, () => false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const close = () => setOpen(false);
 
   return (
@@ -34,7 +36,7 @@ export function Header() {
               key={label}
               href={href}
               onClick={close}
-              aria-current={href === "/" ? "page" : undefined}
+              aria-current={(href === "/" ? pathname === "/" : label === "Services" && pathname.startsWith("/services")) || undefined}
               className="hover:text-accent aria-[current]:border-accent aria-[current]:shadow-glow flex items-center gap-1 rounded-full border border-transparent px-5 py-2.5 text-sm xl:h-full xl:px-4 2xl:px-5 font-medium transition-colors"
             >
               {label}

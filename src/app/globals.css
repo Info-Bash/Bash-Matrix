@@ -235,3 +235,25 @@ html { scroll-padding-top: 5.5rem; }
   html { scroll-behavior: smooth; }
   .tab-light-on { animation: trail 4s linear infinite; }
 }
+
+/* Web Development page hero: soft light only, no grid */
+.webdev-hero {
+  background:
+    radial-gradient(ellipse 55% 60% at 80% 45%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 45% at 0% 100%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
+    linear-gradient(165deg, var(--panel-top), var(--panel-bottom));
+}
+@media (width < 64rem) {
+  .webdev-hero {
+    background:
+      radial-gradient(ellipse 90% 35% at 50% 80%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 70%),
+      linear-gradient(165deg, var(--panel-top), var(--panel-bottom));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mockup-float { animation: mockup-float 8s ease-in-out infinite; }
+}
+@keyframes mockup-float {
+  0%, 100% { transform: translateY(0) rotateY(-7deg) rotateX(3deg); }
+  50% { transform: translateY(-12px) rotateY(-4deg) rotateX(2deg); }
+}
