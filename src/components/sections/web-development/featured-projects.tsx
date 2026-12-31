@@ -5,7 +5,7 @@ import { featuredProjects } from "@/content/web-development";
 
 export function FeaturedProjects() {
   return (
-    <section aria-labelledby="work-title" className="border-line overflow-x-clip border-t px-4 py-20 sm:px-8 lg:py-28">
+    <section aria-labelledby="work-title" className="chapter-work border-line overflow-x-clip border-t px-4 py-20 sm:px-8 lg:py-28">
       <div className="mx-auto max-w-7xl">
         <header className="max-w-3xl">
           <p data-reveal="up" className="text-accent text-xs font-semibold tracking-[0.24em]">SELECTED WORK</p>

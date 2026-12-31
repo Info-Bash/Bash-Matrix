@@ -313,3 +313,21 @@ html { scroll-padding-top: 5.5rem; }
     radial-gradient(ellipse 60% 40% at 50% 45%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
     var(--panel-top);
 }
+
+/* Web Development page "chapters" (Sections 07–09). Each one only re-points local tokens, so its cards follow.
+   isolate keeps the -z-10 hover washes above the section's own background. Section 06 keeps the page colour. */
+.chapter-difference, .chapter-faq, .chapter-work { isolation: isolate; background: var(--background); }
+
+/* 07: charcoal with one soft emerald light on the brand side */
+.chapter-difference {
+  --background: #0c0e0e; --surface: #141817; --line: #27302e;
+  background: radial-gradient(ellipse 45% 55% at 0% 75%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 70%), var(--background);
+}
+/* 08: flat forest green */
+.chapter-faq { --background: #09231b; --surface: #0f3026; --line: #23503f; --muted: #b3c8c0; }
+/* 09: flat neutral, with plain shadows so the screenshots carry the colour */
+.chapter-work { --background: #121315; --surface: #1a1c1f; --line: #2e3135; --muted: #adb1b6; --glow: 0 16px 40px rgb(0 0 0 / 0.4); }
+
+:root[data-theme="light"] .chapter-difference { --background: #eceeee; --surface: #ffffff; --line: #d3d8d7; }
+:root[data-theme="light"] .chapter-faq { --background: #e1eee8; --surface: #f6fbf9; --line: #bdd8cc; --muted: #435a51; }
+:root[data-theme="light"] .chapter-work { --background: #ffffff; --surface: #ffffff; --line: #e1e3e6; --muted: #52575e; --glow: 0 16px 40px rgb(15 18 22 / 0.12); }

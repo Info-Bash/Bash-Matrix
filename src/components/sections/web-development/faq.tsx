@@ -10,7 +10,7 @@ export function Faq() {
   const [open, setOpen] = useState<string | null>(faqs[0].id);
 
   return (
-    <section aria-labelledby="faq-title" className="border-line overflow-x-clip border-t px-4 py-20 sm:px-8 lg:py-28">
+    <section aria-labelledby="faq-title" className="chapter-faq border-line overflow-x-clip border-t px-4 py-20 sm:px-8 lg:py-28">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
         <div className="min-w-0 self-start lg:sticky lg:top-28">
           <p data-reveal="up" className="text-accent text-xs font-semibold tracking-[0.24em]">COMMON QUESTIONS</p>

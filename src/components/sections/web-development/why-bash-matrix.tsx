@@ -18,7 +18,7 @@ const bars = [
 export function WhyBashMatrix() {
   return (
     // overflow-x-clip, not hidden: hidden would stop the left column from sticking
-    <section aria-labelledby="difference-title" className="border-line overflow-x-clip border-t px-4 py-20 sm:px-8 lg:py-28">
+    <section aria-labelledby="difference-title" className="chapter-difference border-line overflow-x-clip border-t px-4 py-20 sm:px-8 lg:py-28">
       <div className="group/why mx-auto grid max-w-7xl gap-12 lg:grid-cols-[5fr_6fr] lg:gap-20">
         <div className="min-w-0 self-start lg:sticky lg:top-28">
           <header>
