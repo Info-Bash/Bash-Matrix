@@ -61,3 +61,15 @@ export const differentiators = [
   { id: "detail", title: "Attention to Detail", text: "We pay attention to the details that make a website functional, polished and enjoyable to use." },
   { id: "support", title: "Support Beyond Launch", text: "Optional maintenance and technical support help clients keep their websites running and evolving after delivery." },
 ] as const;
+
+export const faqs = [
+  { id: "types", question: "What types of websites does BASH MATRIX develop?", answer: "We develop business websites, corporate websites, portfolio websites, landing pages, blogs and content platforms, as well as custom website solutions tailored to specific business requirements." },
+  { id: "approach", question: "Do you build websites using WordPress or custom technologies?", answer: "We offer both WordPress and custom web development. The right approach depends on your project requirements, desired functionality, flexibility and long-term goals." },
+  { id: "timeline", question: "How long does it take to develop a website?", answer: "Development timelines depend on the size, complexity and functionality of the project. After understanding your requirements, we'll provide an estimated timeline before development begins." },
+  { id: "cost", question: "How much does a professional website cost?", answer: "Website pricing depends on the project scope, features, technology and level of customisation required. Contact us with your requirements for a project-specific quotation." },
+  { id: "mobile", question: "Will my website work on mobile devices?", answer: "Yes. We develop responsive websites designed to adapt to different screen sizes, including smartphones, tablets and desktop computers." },
+  { id: "manage", question: "Can I manage and update my website myself?", answer: "Depending on the development approach, we can provide content management functionality that allows you to manage website content and make supported updates." },
+  { id: "hosting", question: "Do you help with domain names and hosting?", answer: "We can guide you through the domain and hosting requirements for your project and assist with the necessary setup." },
+  { id: "maintenance", question: "Do you provide website maintenance after launch?", answer: "Yes. We offer optional website maintenance and technical support, which can include updates, security monitoring, bug fixes and performance optimisation." },
+  { id: "redesign", question: "Can you redesign or improve an existing website?", answer: "Yes. We can help improve existing websites through redesigns, functionality enhancements, performance improvements and technical updates, depending on the project's requirements." },
+] as const;

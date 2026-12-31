@@ -3,6 +3,7 @@ import { ScrollReveal } from "@/components/scroll-reveal";
 import { CapabilitiesShowcase } from "@/components/sections/web-development/capabilities-showcase";
 import { DevelopmentApproaches } from "@/components/sections/web-development/development-approaches";
 import { DevelopmentProcess } from "@/components/sections/web-development/development-process";
+import { Faq } from "@/components/sections/web-development/faq";
 import { WebDevelopmentHero } from "@/components/sections/web-development/hero";
 import { WhyBashMatrix } from "@/components/sections/web-development/why-bash-matrix";
 import { WhatWeBuild } from "@/components/sections/web-development/what-we-build";
@@ -29,6 +30,7 @@ export default function WebDevelopmentPage() {
         <CapabilitiesShowcase />
         <DevelopmentProcess />
         <WhyBashMatrix />
+        <Faq />
       </main>
     </>
   );
