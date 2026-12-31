@@ -43,3 +43,13 @@ export const capabilities = [
 ] as const;
 
 export type CapabilityId = (typeof capabilities)[number]["id"];
+
+export const processStages = [
+  { id: "discovery", title: "Discovery & Consultation", text: "We learn about your business, goals, audience and project requirements to understand exactly what you need." },
+  { id: "planning", title: "Planning & Strategy", text: "We define the project structure, functionality, technology and development roadmap." },
+  { id: "build", title: "Design & Development", text: "We bring the project to life, developing the website around your requirements and brand identity." },
+  { id: "testing", title: "Testing & Refinement", text: "We test functionality, responsiveness, performance and compatibility, making necessary improvements before launch." },
+  { id: "launch", title: "Deployment & Launch", text: "We prepare your website for production, configure the necessary deployment settings and make it publicly accessible." },
+] as const;
+
+export type ProcessStageId = (typeof processStages)[number]["id"];
