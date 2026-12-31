@@ -257,3 +257,34 @@ html { scroll-padding-top: 5.5rem; }
   0%, 100% { transform: translateY(0) rotateY(-7deg) rotateX(3deg); }
   50% { transform: translateY(-12px) rotateY(-4deg) rotateX(2deg); }
 }
+
+/* "Why a website" section */
+.why-section {
+  background:
+    radial-gradient(ellipse 60% 55% at 85% 62%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 5% 95%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%),
+    var(--panel-bottom);
+}
+.why-section::before {
+  content: "";
+  position: absolute;
+  inset: 0 12% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 45%, transparent), transparent);
+}
+.benefit-edge { background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 8%, transparent)); opacity: 0.55; transition: opacity 0.5s; }
+.benefit-number { color: color-mix(in srgb, var(--accent) 24%, transparent); transition: color 0.5s; }
+/* light that falls from the step on hover */
+.benefit::after {
+  content: "";
+  position: absolute;
+  inset: 1.75rem 0 -0.5rem -0.75rem;
+  z-index: -1;
+  border-radius: 0 0 1.5rem 1.5rem;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--accent) 13%, transparent), transparent);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.benefit { isolation: isolate; }
+.benefit:hover::after, .benefit:hover .benefit-edge { opacity: 1; }
+.benefit:hover .benefit-number { color: color-mix(in srgb, var(--accent) 70%, transparent); }
