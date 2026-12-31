@@ -31,12 +31,12 @@ export function WhyBashMatrix() {
             </p>
           </header>
 
-          <div aria-hidden data-reveal="zoom" className="mt-10">
-            <div className="stage border-line shadow-glow relative isolate grid h-56 place-items-center overflow-hidden rounded-[2rem] border sm:h-64">
-              {/* matrix of dots, fading out from the mark */}
-              <div className="absolute inset-0 -z-10 [background-image:radial-gradient(color-mix(in_srgb,var(--accent)_55%,transparent)_1px,transparent_1.5px)] [background-size:18px_18px] [mask-image:radial-gradient(ellipse_at_center,#000,transparent_75%)]" />
-              <Image src="/brand/mark-dark.svg" alt="" width={200} height={76} className="hidden h-auto w-48 sm:w-60 dark:block" />
-              <Image src="/brand/mark-light.svg" alt="" width={200} height={76} className="h-auto w-48 sm:w-60 dark:hidden" />
+          <div aria-hidden data-reveal="fade" className="mt-10">
+            <div className="stage border-line relative isolate grid h-56 place-items-center overflow-hidden rounded-[2rem] border sm:h-64">
+              {/* matrix of dots: left unmasked so it stays cheap to repaint */}
+              <div className="absolute inset-0 -z-10 [background-image:radial-gradient(color-mix(in_srgb,var(--accent)_30%,transparent)_1px,transparent_1.5px)] [background-size:18px_18px]" />
+              <Image src="/brand/mark-dark-480.webp" alt="" width={480} height={182} className="hidden h-auto w-48 sm:w-60 dark:block" />
+              <Image src="/brand/mark-light-480.webp" alt="" width={480} height={182} className="h-auto w-48 sm:w-60 dark:hidden" />
               <div className="absolute inset-x-8 bottom-6 hidden grid-cols-5 gap-2 lg:grid">
                 {bars.map((lit) => <span key={lit} className={`bg-line h-1 rounded-full transition-colors duration-300 ${lit}`} />)}
               </div>
@@ -56,7 +56,7 @@ export function WhyBashMatrix() {
                     <span className="border-line text-accent group-hover:bg-accent group-hover:text-on-accent group-hover:border-accent row-start-1 row-span-2 grid size-12 place-items-center self-start sm:row-span-1 rounded-full border transition-colors duration-300 sm:size-14">
                       <Icon aria-hidden className="size-5 sm:size-6" />
                     </span>
-                    <div className="col-start-2 row-start-2 sm:row-start-1 transition-transform duration-500 motion-safe:group-hover:translate-x-1">
+                    <div className="col-start-2 row-start-2 sm:row-start-1">
                       <h3 className="text-xl leading-snug font-bold tracking-tight sm:text-2xl">{title}</h3>
                       <p className="text-muted mt-3 max-w-lg text-sm leading-relaxed sm:text-base">{text}</p>
                     </div>
