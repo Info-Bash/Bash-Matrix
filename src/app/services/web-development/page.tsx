@@ -1,5 +1,6 @@
 import { Header } from "@/components/layout/header";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { CapabilitiesShowcase } from "@/components/sections/web-development/capabilities-showcase";
 import { DevelopmentApproaches } from "@/components/sections/web-development/development-approaches";
 import { WebDevelopmentHero } from "@/components/sections/web-development/hero";
 import { WhatWeBuild } from "@/components/sections/web-development/what-we-build";
@@ -23,6 +24,7 @@ export default function WebDevelopmentPage() {
         <WhyWebsite />
         <WhatWeBuild />
         <DevelopmentApproaches />
+        <CapabilitiesShowcase />
       </main>
     </>
   );

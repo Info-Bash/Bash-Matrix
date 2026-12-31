@@ -32,3 +32,14 @@ export const developmentApproaches = [
     capabilities: ["React and Next.js development.", "Custom website interfaces.", "Interactive web experiences.", "API and third-party integrations.", "Scalable application architecture."],
   },
 ] as const;
+
+export const capabilities = [
+  { id: "responsive", title: "Responsive by Design", text: "Websites that adapt beautifully to desktops, tablets and mobile devices." },
+  { id: "performance", title: "Performance Optimisation", text: "Efficient development practices that support faster loading and smoother experiences." },
+  { id: "seo", title: "SEO Foundations", text: "Search-engine-friendly structure, metadata, crawlability and technical SEO implementation." },
+  { id: "security", title: "Security & Reliability", text: "Appropriate security practices and reliable implementation to help protect websites." },
+  { id: "architecture", title: "Scalable Architecture", text: "Well-structured solutions that can accommodate future improvements and growing requirements." },
+  { id: "experience", title: "User-Focused Experience", text: "Intuitive navigation, thoughtful layouts and interactions that make websites easier to use." },
+] as const;
+
+export type CapabilityId = (typeof capabilities)[number]["id"];
