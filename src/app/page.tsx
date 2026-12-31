@@ -1,4 +1,5 @@
 import { Header } from "@/components/layout/header";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { HeroBackdrop } from "@/components/sections/hero-backdrop";
 import { Hero } from "@/components/sections/hero";
 import { ServicesSection } from "@/components/sections/services/services-section";
@@ -10,8 +11,9 @@ export const metadata = createMetadata();
 export default function Home() {
   return (
     <>
-      <div className="hero-backdrop overflow-hidden">
-        <Header />
+      <Header />
+      <ScrollReveal />
+      <div className="hero-backdrop overflow-hidden pt-22">
         <main id="main">
           <div className="relative">
             <HeroBackdrop />

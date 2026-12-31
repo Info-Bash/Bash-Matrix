@@ -33,7 +33,9 @@ export function FeaturedService({ service, active }: { service: Service; active:
           <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
         </Link>
       </div>
-      <ServiceVisual slug={service.slug} />
+      <div data-reveal="zoom" style={{ "--reveal-delay": "200ms" } as React.CSSProperties}>
+        <ServiceVisual slug={service.slug} />
+      </div>
     </div>
   );
 }

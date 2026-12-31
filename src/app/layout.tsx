@@ -31,7 +31,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geist.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" className={`${geist.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         {/* Runs before first paint so the wrong theme never flashes */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
