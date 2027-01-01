@@ -1,5 +1,7 @@
 import { Header } from "@/components/layout/header";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { EcommerceHero } from "@/components/sections/ecommerce/hero";
+import { WhyEcommerce } from "@/components/sections/ecommerce/why-ecommerce";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
@@ -13,8 +15,10 @@ export default function EcommerceSolutionsPage() {
   return (
     <>
       <Header />
+      <ScrollReveal />
       <main id="main" className="flex flex-1 flex-col">
         <EcommerceHero />
+        <WhyEcommerce />
       </main>
     </>
   );
