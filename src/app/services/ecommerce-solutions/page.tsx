@@ -1,5 +1,6 @@
 import { Header } from "@/components/layout/header";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { EcommerceSolutions } from "@/components/sections/ecommerce/ecommerce-solutions";
 import { EcommerceHero } from "@/components/sections/ecommerce/hero";
 import { WhyEcommerce } from "@/components/sections/ecommerce/why-ecommerce";
 import { createMetadata } from "@/lib/seo";
@@ -19,6 +20,7 @@ export default function EcommerceSolutionsPage() {
       <main id="main" className="flex flex-1 flex-col">
         <EcommerceHero />
         <WhyEcommerce />
+        <EcommerceSolutions />
       </main>
     </>
   );
