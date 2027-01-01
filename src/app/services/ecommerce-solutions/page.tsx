@@ -1,5 +1,6 @@
 import { Header } from "@/components/layout/header";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { EcommerceApproaches } from "@/components/sections/ecommerce/development-approaches";
 import { EcommerceSolutions } from "@/components/sections/ecommerce/ecommerce-solutions";
 import { EcommerceHero } from "@/components/sections/ecommerce/hero";
 import { WhyEcommerce } from "@/components/sections/ecommerce/why-ecommerce";
@@ -21,6 +22,7 @@ export default function EcommerceSolutionsPage() {
         <EcommerceHero />
         <WhyEcommerce />
         <EcommerceSolutions />
+        <EcommerceApproaches />
       </main>
     </>
   );
