@@ -2,6 +2,7 @@ import { Header } from "@/components/layout/header";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { EcommerceApproaches } from "@/components/sections/ecommerce/development-approaches";
 import { EcommerceSolutions } from "@/components/sections/ecommerce/ecommerce-solutions";
+import { EcommerceProcess } from "@/components/sections/ecommerce/development-process";
 import { EcommerceFeatures } from "@/components/sections/ecommerce/ecommerce-features";
 import { EcommerceHero } from "@/components/sections/ecommerce/hero";
 import { PaymentCheckout } from "@/components/sections/ecommerce/payment-checkout";
@@ -27,6 +28,7 @@ export default function EcommerceSolutionsPage() {
         <EcommerceApproaches />
         <EcommerceFeatures />
         <PaymentCheckout />
+        <EcommerceProcess />
       </main>
     </>
   );
