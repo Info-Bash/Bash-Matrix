@@ -331,3 +331,17 @@ html { scroll-padding-top: 5.5rem; }
 :root[data-theme="light"] .chapter-difference { --background: #eceeee; --surface: #ffffff; --line: #d3d8d7; }
 :root[data-theme="light"] .chapter-faq { --background: #e1eee8; --surface: #f6fbf9; --line: #bdd8cc; --muted: #435a51; }
 :root[data-theme="light"] .chapter-work { --background: #ffffff; --surface: #ffffff; --line: #e1e3e6; --muted: #52575e; --glow: 0 16px 40px rgb(15 18 22 / 0.12); }
+
+/* Web Applications hero: light from above the product, fading into the page */
+.webapp-hero {
+  background:
+    radial-gradient(ellipse 60% 55% at 72% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 78% 100%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
+}
+.app-layer { translate: calc(var(--px, 0) * var(--depth)) calc(var(--py, 0) * var(--depth)); transition: translate 0.4s ease-out; }
+@media (prefers-reduced-motion: no-preference) {
+  .app-enter { animation: app-enter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }
+  .app-float { animation: float 7s ease-in-out infinite; }
+}
+@keyframes app-enter { from { opacity: 0; scale: 0.94; } }
