@@ -6,6 +6,7 @@ import { EcommerceProcess } from "@/components/sections/ecommerce/development-pr
 import { EcommerceFeatures } from "@/components/sections/ecommerce/ecommerce-features";
 import { EcommerceHero } from "@/components/sections/ecommerce/hero";
 import { PaymentCheckout } from "@/components/sections/ecommerce/payment-checkout";
+import { WhyChooseEcommerce } from "@/components/sections/ecommerce/why-choose";
 import { WhyEcommerce } from "@/components/sections/ecommerce/why-ecommerce";
 import { createMetadata } from "@/lib/seo";
 
@@ -29,6 +30,7 @@ export default function EcommerceSolutionsPage() {
         <EcommerceFeatures />
         <PaymentCheckout />
         <EcommerceProcess />
+        <WhyChooseEcommerce />
       </main>
     </>
   );
