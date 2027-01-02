@@ -354,3 +354,11 @@ html { scroll-padding-top: 5.5rem; }
     var(--background);
 }
 @media (width < 64rem) { .webapp-why { background: var(--background); } }
+
+/* Web Applications, section 03: light entering from two opposite corners */
+.webapp-types {
+  background:
+    radial-gradient(ellipse 45% 35% at 100% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 0% 100%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
+    var(--panel-bottom);
+}

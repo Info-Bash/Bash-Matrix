@@ -10,7 +10,7 @@ function subscribe(onChange: () => void) {
 }
 
 /** Advances every `delay` ms while the element is on screen and nobody is interacting. */
-export function useRotation(count: number, delay = 5000) {
+export function useRotation(count: number, delay = 5000, enabled = true) {
   // A new object on every selection restarts the timer, even for the same item
   const [current, setCurrent] = useState({ index: 0 });
   const [hovering, setHovering] = useState(false);
@@ -18,7 +18,7 @@ export function useRotation(count: number, delay = 5000) {
   const [visible, setVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useSyncExternalStore(subscribe, () => matchMedia(query).matches, () => false);
-  const running = visible && !hovering && !focused && !reduced;
+  const running = enabled && visible && !hovering && !focused && !reduced;
 
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.2 });
