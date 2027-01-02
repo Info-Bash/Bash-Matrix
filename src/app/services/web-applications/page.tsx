@@ -1,5 +1,7 @@
 import { Header } from "@/components/layout/header";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { WebApplicationsHero } from "@/components/sections/web-applications/hero";
+import { WhyWebApplications } from "@/components/sections/web-applications/why-web-applications";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
@@ -13,8 +15,10 @@ export default function WebApplicationsPage() {
   return (
     <>
       <Header />
+      <ScrollReveal />
       <main id="main" className="flex flex-1 flex-col">
         <WebApplicationsHero />
+        <WhyWebApplications />
       </main>
     </>
   );

@@ -345,3 +345,12 @@ html { scroll-padding-top: 5.5rem; }
   .app-float { animation: float 7s ease-in-out infinite; }
 }
 @keyframes app-enter { from { opacity: 0; scale: 0.94; } }
+
+/* Web Applications, section 02: a slanted emerald plane behind the product */
+.webapp-why {
+  border-top: 1px solid var(--line);
+  background:
+    linear-gradient(112deg, transparent 52%, color-mix(in srgb, var(--accent) 7%, transparent) 52.1%, color-mix(in srgb, var(--accent) 2%, transparent)),
+    var(--background);
+}
+@media (width < 64rem) { .webapp-why { background: var(--background); } }
