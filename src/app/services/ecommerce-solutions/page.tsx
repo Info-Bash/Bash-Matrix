@@ -5,6 +5,7 @@ import { EcommerceSolutions } from "@/components/sections/ecommerce/ecommerce-so
 import { EcommerceProcess } from "@/components/sections/ecommerce/development-process";
 import { EcommerceFaq } from "@/components/sections/ecommerce/ecommerce-faq";
 import { EcommerceFeatures } from "@/components/sections/ecommerce/ecommerce-features";
+import { EcommerceFinalCta } from "@/components/sections/ecommerce/final-cta";
 import { EcommerceHero } from "@/components/sections/ecommerce/hero";
 import { PaymentCheckout } from "@/components/sections/ecommerce/payment-checkout";
 import { WhyChooseEcommerce } from "@/components/sections/ecommerce/why-choose";
@@ -33,6 +34,7 @@ export default function EcommerceSolutionsPage() {
         <EcommerceProcess />
         <WhyChooseEcommerce />
         <EcommerceFaq />
+        <EcommerceFinalCta />
       </main>
     </>
   );
